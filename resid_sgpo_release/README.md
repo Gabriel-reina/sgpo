@@ -1,51 +1,82 @@
-# ReSID-backbone experiments
+# SID-based policy optimization
 
-Industrial and Office are independent sibling dataset releases. Both use parallel6×16 SIDs, the shared Transformer encoder–decoder architecture, five RL seeds42–46, and actual600-step GRPO/GSPO/SGPO checkpoints.
+[Five-seed results](RESULTS.md) summarizes all six RL methods for both SID families and both datasets. Each dataset directory contains independent code, fixed inputs, validation searches, five-seed TEST results, statistics and seed42 model weights.
 
 ```text
 resid_sgpo_release/
-├── README.md
-├── LICENSE
-├── industrial/
-│   ├── README.md
-│   ├── train.py                     # one method and one RL seed
-│   ├── run_all.py                   # all15method/seed combinations
-│   ├── evaluate.py                  # checkpoint inference and metrics
-│   ├── statistics.py                # mean/std and paired t-tests
-│   ├── verify.py                    # hashes, weights and reference ranks
-│   ├── runtime.py                   # relative input/checkpoint loading
-│   ├── resid_gr/                    # backbone, data, beam search and matching
-│   ├── config.json                  # shared RL parameters
-│   ├── requirements.txt
-│   ├── data/                        # SID index, train.csv,valid.csv,test.csv
-│   ├── checkpoints/
-│   │   ├── index.json               # seed,method,step and hash for each model
-│   │   ├── base/gr.pt               # supervised initialization
-│   │   └── seed42/…seed46/          # grpo.pt,gspo.pt,sgpo.pt per seed
-│   ├── references/
-│   │   ├── results.md               # per-seed metrics and mean/std/t/p
-│   │   ├── expected_metrics.json    # numerical reference
-│   │   └── *-ranks.npz              # saved per-request ranks
-│   └── tests/                       # policy-objective checks
-└── office/                          # same structure, own data and weights
+  README.md
+  RESULTS.md
+  LICENSE
+  reg4rec-style/
+    industrial/
+    office/
+  tiger-style/
+    industrial/
+    office/
 ```
 
-| Dataset | Items | TRAIN | VALID | TEST | Shipped weights |
-|---|---:|---:|---:|---:|---|
-| Industrial | 3686 | 36259 | 4532 | 4533 | 1base +15final RL |
-| Office | 3459 | 38924 | 4866 | 4866 | 1base +15final RL |
+## Experiments
 
-## Evaluate or train a dataset
+| SID family | Dataset | Reproduction | VALID search | Five-seed TEST and statistics |
+|---|---|---|---|---|
+| Parallel six-position | Industrial | [README](reg4rec-style/industrial/README.md) | [Search](reg4rec-style/industrial/references/search.md) | [Results](reg4rec-style/industrial/references/results.md) |
+| Parallel six-position | Office | [README](reg4rec-style/office/README.md) | [Search](reg4rec-style/office/references/search.md) | [Results](reg4rec-style/office/references/results.md) |
+| Serial TIGER four-position | Industrial | [README](tiger-style/industrial/README.md) | [Search](tiger-style/industrial/references/search.md) | [Results](tiger-style/industrial/references/results.md) |
+| Serial TIGER four-position | Office | [README](tiger-style/office/README.md) | [Search](tiger-style/office/references/search.md) | [Results](tiger-style/office/references/results.md) |
+
+## Shared protocol
+
+Methods:GRPO,GSPO,SGPO,GRPO-S,GTPO,AEPO. Each tuned method receives six coefficient settings on seed42 VALID overall exact NDCG@10 at step600. Freeze the selected settings for TEST on seeds42–46. Eight unrestricted autoregressive samples per request,temperature1,batch32,one update per rollout,lr1e-5,KL.001,clip.1,gradient clipping.5. Evaluation uses exact beam20. Paired two-sided t-tests use the five matched seeds,df4,unadjusted p<.05.
+
+Parallel SIDs use the correct-position fraction as reward. TIGER SIDs use (correct first-three-token count + fully correct four-token indicator)/4; SGPO,GRPO-S,GTPO,AEPO reshape only the first three semantic positions and keep the original sequence advantage at the suffix. GRPO and GSPO retain their standard objectives. The collision suffix is a group-local identifier, so an equal suffix across different semantic paths is not semantic evidence.
+
+## Dataset files and checkpoints
+
+Shared split files are stored once per dataset:
+
+```text
+data/
+  industrial/{train,valid,test}.csv
+  office/{train,valid,test}.csv
+```
+
+Each CSV contains `user_id`, `history_item_id` and `item_id`; SID mappings remain local to each configuration. Each of the four leaf directories has the following layout:
+
+```text
+industrial/ or office/
+  README.md
+  train.py / tune.py / run_all.py
+  evaluate.py / statistics.py / verify.py
+  rollout.py / objectives.py / entropy_objectives.py
+  runtime.py / config.json / requirements.txt
+  data/                              # configuration-specific SID mapping
+  resid_gr/                          # Transformer GR and retrieval
+  checkpoints/
+    base/gr.pt                       # shared initialization
+    seed42/{grpo,gspo,sgpo,grpo_s,gtpo,aepo}.pt
+    index.json                       # weight hashes and coefficients
+  references/
+    search.md                        # all24VALID trials per dataset/SID family
+    validation_search.json
+    selected_parameters.json
+    results.md                       # per-seed results,mean±SD,t and p
+    statistics.json
+    expected_metrics.json
+    seed42/ ... seed46/               # logs,VALID histories,TEST metrics
+  tests/
+```
+
+Only seed42 final RL weights and each shared initialization are shipped:28checkpoint files in total. Other seeds retain logs and metrics. Fresh training writes weights only for seed42.
+
+From the selected leaf directory:
 
 ```bash
-cd industrial  # use office for Office_Products
 python -m pip install -r requirements.txt
 python verify.py
-python evaluate.py --all --split valid --output runs/evaluation
-python statistics.py --evaluated runs/evaluation/metrics.json --output runs/statistics
-python train.py --method sgpo --seed 42 --output runs/sgpo-seed42
+python -m unittest discover -s tests
+python evaluate.py --all --split test --output runs/evaluation
+python statistics.py --output runs/reference-statistics
+python tune.py --output runs/search --workers 4
+python run_all.py --selection runs/search/selected_parameters.json --output runs/final --workers 4
+python statistics.py --runs runs/final --output runs/statistics
 ```
-
-The shipped final models are `checkpoints/seed{42..46}/{grpo,gspo,sgpo}.pt`. Fresh training saves checkpoints to `--output`: e.g. `runs/sgpo-seed42/sgpo-step600.pt`. `run_all.py --output runs/training` creates `runs/training/seed42-grpo/`, `seed42-gspo/`, `seed42-sgpo/`,and corresponding seed43–46directories. Each run saves every100-step checkpoint and a separate validation-selected `best` checkpoint.
-
-The main comparison uses all VALID requests and the actual600-step checkpoint, reporting overall HR/NDCG/MRR@5/10/20. Statistics use five paired RL seeds, sample standard deviation and two-sided paired t-tests withdf4. Full exact/partial and group metrics are also generated by the evaluator.

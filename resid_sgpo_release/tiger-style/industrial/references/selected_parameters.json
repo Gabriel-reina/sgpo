@@ -1,0 +1,18 @@
+{
+  "sgpo": {
+    "value": 2.0,
+    "validation_score": 0.09259422648211928
+  },
+  "grpo_s": {
+    "value": 1.0,
+    "validation_score": 0.09232971923411051
+  },
+  "gtpo": {
+    "value": 0.0,
+    "validation_score": 0.09205899565107992
+  },
+  "aepo": {
+    "value": 0.75,
+    "validation_score": 0.09232313933503235
+  }
+}

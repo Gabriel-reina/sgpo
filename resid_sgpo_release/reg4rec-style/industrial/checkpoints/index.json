@@ -1,0 +1,62 @@
+{
+  "base": {
+    "file": "base/gr.pt",
+    "sha256": "4254988afdd7ab648d0f12ab1292d4b8696753d0593c790b95bfc1125dcff1c4"
+  },
+  "models": [
+    {
+      "seed": 42,
+      "step": 600,
+      "method": "grpo",
+      "file": "seed42/grpo.pt",
+      "coefficient": null,
+      "anneal_steps": null,
+      "sha256": "edde2ff17379c57e51b369e333640f8e87cc817475896bea8900b588deeaba9a"
+    },
+    {
+      "seed": 42,
+      "step": 600,
+      "method": "gspo",
+      "file": "seed42/gspo.pt",
+      "coefficient": null,
+      "anneal_steps": null,
+      "sha256": "227b95ede12eb2364e38e3ef84abde27639fd2a03229105986f72355f8b0e843"
+    },
+    {
+      "seed": 42,
+      "step": 600,
+      "method": "sgpo",
+      "file": "seed42/sgpo.pt",
+      "coefficient": 4.0,
+      "anneal_steps": 600,
+      "sha256": "ec47fc4a6c556a9852e1c46414c4777f9cd05256af92c55fec5d3d3aeba12a8c"
+    },
+    {
+      "seed": 42,
+      "step": 600,
+      "method": "gtpo",
+      "file": "seed42/gtpo.pt",
+      "coefficient": 0.0,
+      "anneal_steps": null,
+      "sha256": "58e95f2271eafc3522fcb19d7b9428d21d5212834734dc087424714a3777077b"
+    },
+    {
+      "seed": 42,
+      "step": 600,
+      "method": "grpo_s",
+      "file": "seed42/grpo_s.pt",
+      "coefficient": 0.75,
+      "anneal_steps": null,
+      "sha256": "707c265f5977a4da29db6daecba350d13ca85fb5f4fb42a507592632b4cdb0ed"
+    },
+    {
+      "seed": 42,
+      "step": 600,
+      "method": "aepo",
+      "file": "seed42/aepo.pt",
+      "coefficient": 0.75,
+      "anneal_steps": null,
+      "sha256": "4ffe270cb87460a76a1b303aa9958378dee05f74d7bf58cdc46cfdef89bec407"
+    }
+  ]
+}

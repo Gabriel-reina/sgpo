@@ -1,0 +1,56 @@
+{
+  "base": {
+    "file": "base/gr.pt",
+    "sha256": "958179bc999141bd6bd101f6c3fa142765938bc908fb2ba22fc08c500f1de3ae"
+  },
+  "models": [
+    {
+      "method": "grpo",
+      "seed": 42,
+      "step": 600,
+      "file": "seed42/grpo.pt",
+      "coefficient": null,
+      "sha256": "ea5ac622e142e51c7243801023bb40bf8af606f1939840031e91afd11d16f9b3"
+    },
+    {
+      "method": "gspo",
+      "seed": 42,
+      "step": 600,
+      "file": "seed42/gspo.pt",
+      "coefficient": null,
+      "sha256": "f052f8d20b02d1e113911a202325681d16b115226683a122ea258cc1277666d0"
+    },
+    {
+      "method": "sgpo",
+      "seed": 42,
+      "step": 600,
+      "file": "seed42/sgpo.pt",
+      "coefficient": 2.5,
+      "sha256": "cb77657d33c523edce601c563353dc979be0e55e489a7c31134bb37e0d5724aa"
+    },
+    {
+      "method": "grpo_s",
+      "seed": 42,
+      "step": 600,
+      "file": "seed42/grpo_s.pt",
+      "coefficient": 0.5,
+      "sha256": "aedac8f9a196391b2b6890402605cfd12cc35d7efe017da75fa6d2e74cd5bd6c"
+    },
+    {
+      "method": "gtpo",
+      "seed": 42,
+      "step": 600,
+      "file": "seed42/gtpo.pt",
+      "coefficient": 0.1,
+      "sha256": "c9bb87569fcd9d52923962231371319d4d5c87191416b1d1c67605b43c36fa77"
+    },
+    {
+      "method": "aepo",
+      "seed": 42,
+      "step": 600,
+      "file": "seed42/aepo.pt",
+      "coefficient": 0.5,
+      "sha256": "e197d54067413657fc05d6fee65d2229489b5496bca5a796498930778935b47a"
+    }
+  ]
+}
