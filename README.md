@@ -1,5 +1,31 @@
 # SGPO: Stable and Granular Policy Optimization
 
+## Public Implementation and Experimental Setup
+
+The SID construction and GR backbone code used in the paper comes from our commercial production system, which serves a substantial share of live traffic and contributes materially to business revenue. We therefore cannot release that code. We release the core SGPO algorithm and provide a separate public implementation: we train SIDs from item embeddings released by MiniOneRec and use a small, standard Transformer encoder–decoder as the GR backbone. The release includes data, training and evaluation scripts, experiment records, and model checkpoints.
+
+### Public experiments
+
+All methods share the same initialization, reward, sampling procedure, and training budget. Each method requiring coefficient tuning receives six configurations. We select the configuration with the highest validation NDCG@10, freeze it, and report test results over five random seeds.
+
+For AEPO, GTPO, and GRPO-S, we retain each method’s core advantage-weighting rule and apply it within the same SID-generation training loop, with shared SID-specific handling. This lets us directly compare different advantage-weighting mechanisms in GR.
+
+To keep the experiments inexpensive to run, the public implementation performs one optimizer update per freshly sampled rollout batch. At the time of that update, the current policy is identical to the sampling policy, so both token-level and sequence-level importance ratios equal one. Under our implementation, GRPO and GSPO consequently have the same policy gradient, which explains their similar results and gradient curves.
+
+These experiments focus on token-level advantage reshaping. Replacing SGPO’s sequence ratio with token ratios also gives the same policy gradient under this protocol, so we do not run a redundant ablation. SAPO, which focuses on soft gating of importance ratios, is not included in this comparison. Reusing each rollout batch for multiple updates would provide a more informative setting for comparing ratio-based mechanisms.
+
+All RL methods start from the same supervised checkpoint and are compared under shared training conditions. We also release the common initialization so that users can evaluate it directly or use it for further training.
+
+### Differences from production training
+
+Our production recommender uses a parameter-server (PS)-worker architecture: parameter servers hold large embedding tables, while GPU workers train the model. GR generates candidates through large-beam tree search, making rollout refresh expensive. Production training therefore reuses precomputed trajectories and their old-policy log-probabilities across multiple updates. Compared with LLM RL setups that refresh rollouts frequently, this allows a larger gap to develop between the current and sampling policies.
+
+As training proceeds, the current policy moves away from the policy that generated the trajectories. A token with a very small old-policy probability can then acquire a large token-level importance ratio, giving individual positions excessive update weights. We observed pronounced gradient spikes and fluctuations with GRPO in production training. This motivated SGPO’s use of a sequence-level ratio, which shares an update weight across the trajectory.
+
+SID retrieval also differs from ordinary text generation. Beam search retains only a small set of item paths. Confident tokens on positive-advantage trajectories need reinforcement, while confident tokens on negative-advantage trajectories need stronger penalties. SGPO therefore combines the sequence-level ratio with token-level advantage reshaping based on confidence and the sign of the trajectory advantage.
+
+Adaptive scaling controls the magnitude of this reshaping, while annealing reduces its strength later in training. Production runs differ from the public experiments in training duration, data scale, and model initialization, and these conditions affect the benefits of each mechanism. The smaller Amazon datasets and shorter runs provide an accessible setting for evaluating and reproducing SGPO.
+
 ## Repository map
 
 ```text
