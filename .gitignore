@@ -6,3 +6,10 @@ __pycache__/
 .venv/
 venv/
 **/runs/
+
+.cache/
+release_assets/
+*.part
+**/checkpoints/**/*.pt
+resid_sgpo_release/data/**/*.csv
+qgen_sgpo_release/data/*.jsonl

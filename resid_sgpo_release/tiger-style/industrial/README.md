@@ -1,5 +1,14 @@
 # Industrial: six-method RL with TIGER-style SIDs
 
+From the repository root, download this experiment with:
+
+```bash
+python setup_inputs.py --experiment rl-tiger-industrial
+```
+
+Use `--purpose train` to download only the shared data and base weights.
+
+
 Three RQ-VAE semantic tokens plus one collision-disambiguation token, using a shared Transformer encoder–decoder. Six methods share the supervised initialization, TRAIN/VALID/TEST splits, reward, rollout and common optimization settings. Main results are overall exact HR/NDCG/MRR@5/10/20, TEST, beam20, seeds42–46.
 
 **Reward and advantages.** All six methods use reward (correct semantic-token count + indicator of a fully correct four-token SID)/4; SGPO, GRPO-S, GTPO and AEPO reshape only the first three semantic positions, while the disambiguation position uses the original sequence advantage and GRPO/GSPO retain their standard objectives. This treats semantic evidence separately from the collision-group-local identifier, whose repeated value across different semantic paths does not indicate item similarity.

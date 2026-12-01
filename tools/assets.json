@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "repository": "Gabriel-reina/sgpo",
+  "source_revision": "57754ea06f207d2081b6ac8d3100125111b62b38",
+  "groups": {
+    "qgen-data": {
+      "label": "Rec-R1 query-generation data",
+      "kind": "data",
+      "files": [
+        {
+          "path": "qgen_sgpo_release/data/corpus.jsonl",
+          "size": 3152757,
+          "sha256": "9cecb3e7c179dc0f640bb686d30ad14a8cd60778365b5520642842cf44fc982d",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/qgen_sgpo_release/data/corpus.jsonl"
+        },
+        {
+          "path": "qgen_sgpo_release/data/rl_test.jsonl",
+          "size": 7359634,
+          "sha256": "f63fc8b6138315eee1df2bd50912f8679e38b9da6ff9ffa3beeb74e1f4e694a6",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/qgen_sgpo_release/data/rl_test.jsonl"
+        },
+        {
+          "path": "qgen_sgpo_release/data/rl_train.jsonl",
+          "size": 55924701,
+          "sha256": "cadf8dfdfa9fead54089e29fbf1054eedf63150e0279f3ed0bb2b97eeaa0b390",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/qgen_sgpo_release/data/rl_train.jsonl"
+        },
+        {
+          "path": "qgen_sgpo_release/data/rl_val.jsonl",
+          "size": 7253346,
+          "sha256": "a9d5bc68884f725a423898177a26add0cf977a2a2b82f805dc5bfae707b0e78e",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/qgen_sgpo_release/data/rl_val.jsonl"
+        }
+      ]
+    },
+    "resid-data-industrial": {
+      "label": "ReSID industrial shared splits",
+      "kind": "data",
+      "files": [
+        {
+          "path": "resid_sgpo_release/data/industrial/test.csv",
+          "size": 189740,
+          "sha256": "bb4f8bfd0f16d53978b5cab8c5b933366123b8e5c3c70edca5827bcd65ebec1e",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/data/industrial/test.csv"
+        },
+        {
+          "path": "resid_sgpo_release/data/industrial/train.csv",
+          "size": 1254731,
+          "sha256": "fb6cc36846840fe61495c553a50e4afb9c6ef41bdbbad11de18ec58c39a24f33",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/data/industrial/train.csv"
+        },
+        {
+          "path": "resid_sgpo_release/data/industrial/valid.csv",
+          "size": 180941,
+          "sha256": "f50d43f5c43974f4e5bfb52b09f21492dd6514bc7cbc42d7996ca1f3d43da78e",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/data/industrial/valid.csv"
+        }
+      ]
+    },
+    "resid-base-reg4rec-industrial": {
+      "label": "reg4rec-style industrial base checkpoint",
+      "kind": "base",
+      "files": [
+        {
+          "path": "resid_sgpo_release/reg4rec-style/industrial/checkpoints/base/gr.pt",
+          "size": 3708033,
+          "sha256": "4254988afdd7ab648d0f12ab1292d4b8696753d0593c790b95bfc1125dcff1c4",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/industrial/checkpoints/base/gr.pt"
+        }
+      ]
+    },
+    "resid-rl-reg4rec-industrial": {
+      "label": "reg4rec-style industrial RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/aepo.pt",
+          "size": 3713371,
+          "sha256": "4ffe270cb87460a76a1b303aa9958378dee05f74d7bf58cdc46cfdef89bec407",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/grpo.pt",
+          "size": 3713371,
+          "sha256": "edde2ff17379c57e51b369e333640f8e87cc817475896bea8900b588deeaba9a",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/grpo_s.pt",
+          "size": 3713371,
+          "sha256": "707c265f5977a4da29db6daecba350d13ca85fb5f4fb42a507592632b4cdb0ed",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/gspo.pt",
+          "size": 3713371,
+          "sha256": "227b95ede12eb2364e38e3ef84abde27639fd2a03229105986f72355f8b0e843",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/gtpo.pt",
+          "size": 3713371,
+          "sha256": "58e95f2271eafc3522fcb19d7b9428d21d5212834734dc087424714a3777077b",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/sgpo.pt",
+          "size": 3713371,
+          "sha256": "ec47fc4a6c556a9852e1c46414c4777f9cd05256af92c55fec5d3d3aeba12a8c",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    },
+    "resid-sft-reg4rec-industrial": {
+      "label": "reg4rec-style industrial SFT + RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/aepo.pt",
+          "size": 3714417,
+          "sha256": "f628813d1cb65fe1b72f8bcb367d599202bb2dfb8ca31ea5ed4516f670c338f9",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/grpo.pt",
+          "size": 3714417,
+          "sha256": "c035608f329f7ea22082653c1d0c2f12c00f6804f4c6ef4b142c24b80effed37",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/grpo_s.pt",
+          "size": 3714605,
+          "sha256": "de80f1d7faad5429ad7a123af0fa0c51ab6990be15333373974b098fc9ba4453",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/gspo.pt",
+          "size": 3714417,
+          "sha256": "fcd9d8da915996c0f6de44c252f654e0d6e6e14be53cbfd8c012aa02f9ddd5f4",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/gtpo.pt",
+          "size": 3714417,
+          "sha256": "89665a8cdc63235eefedbc306d3b4fb24e12e8aa61448ce2c0bd5afdbd14e9af",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/sgpo.pt",
+          "size": 3714417,
+          "sha256": "4875fd1a45378cb74f61bdd0df18d0dc61bfe635b4d434ee66dfc0e058dcf586",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/industrial/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    },
+    "resid-base-tiger-industrial": {
+      "label": "tiger-style industrial base checkpoint",
+      "kind": "base",
+      "files": [
+        {
+          "path": "resid_sgpo_release/tiger-style/industrial/checkpoints/base/gr.pt",
+          "size": 4863561,
+          "sha256": "b88f6a5c536972dac5ae7ffeb88d3aee4dddb11a2b2d0f9e93ad63bab6ee951e",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/industrial/checkpoints/base/gr.pt"
+        }
+      ]
+    },
+    "resid-rl-tiger-industrial": {
+      "label": "tiger-style industrial RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/aepo.pt",
+          "size": 4869163,
+          "sha256": "c8103776c3640af8fdf8967480031ccb7b1352f1ee0dc468f296e2e7c9bf18fc",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/grpo.pt",
+          "size": 4869163,
+          "sha256": "d5516eafba3be9f498bde2c7c6e688065bc6e06d50acb6c4c3a7e5a8fc94236a",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/grpo_s.pt",
+          "size": 4869345,
+          "sha256": "de61320cf6092f08d87aa7d36f19ec979a2e5bfed80e5ae5eddd602769b408ff",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/gspo.pt",
+          "size": 4869163,
+          "sha256": "1d165c39c7299e20869f89d239735ada910e884c9ea41edca265cfc2f50a58f0",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/gtpo.pt",
+          "size": 4869163,
+          "sha256": "8fab392f7d5b8d1fb17553231ecdf16f4fb7bb3e119b7682358b0072fbbf1a2b",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/sgpo.pt",
+          "size": 4869163,
+          "sha256": "06c8208ddc3e6442020a129f812233971da4c5c89599b40cff8b8d0fb7aa4669",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    },
+    "resid-sft-tiger-industrial": {
+      "label": "tiger-style industrial SFT + RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/aepo.pt",
+          "size": 4869163,
+          "sha256": "be7f3a332e4ac64e9fe08caf6386d60f0b268a898dd8d450ae24b86a90dbb323",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/grpo.pt",
+          "size": 4869163,
+          "sha256": "b4fd108faa8b8791e0f7d0e2b14c549db1e325e35fbfb8998ba0e212f3676554",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/grpo_s.pt",
+          "size": 4869345,
+          "sha256": "baaf81bba82dfa7ea3e132754f39655e513d7eaee25a53a12e1145d81f7e0c5a",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/gspo.pt",
+          "size": 4869163,
+          "sha256": "3e51c9c2d845e4ba329327afe19367f95b5e674db8a92c9dba6b233cd1f7eadf",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/gtpo.pt",
+          "size": 4869163,
+          "sha256": "acbc4f4e941df929e096cb71c10044f0ae209dbf99ab1edf0ae3ad666ecccb96",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/sgpo.pt",
+          "size": 4869163,
+          "sha256": "8ad25661965f84a8c3d9237090dc3dcd9ae5ee815f520a8df4282cc407424d7d",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/industrial/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    },
+    "resid-data-office": {
+      "label": "ReSID office shared splits",
+      "kind": "data",
+      "files": [
+        {
+          "path": "resid_sgpo_release/data/office/test.csv",
+          "size": 198746,
+          "sha256": "87fdfd658722723205c272f1950469736e0bccafd6478041948c43544d00b665",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/data/office/test.csv"
+        },
+        {
+          "path": "resid_sgpo_release/data/office/train.csv",
+          "size": 1315716,
+          "sha256": "8b81347e8e27fd1586103a597cee90a8527bdcff819a6c36a19950892fa557a3",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/data/office/train.csv"
+        },
+        {
+          "path": "resid_sgpo_release/data/office/valid.csv",
+          "size": 184369,
+          "sha256": "ac34e0a665a7ad46182f5552b7c7326817ed0625b8edbe0f0a6aa8fbb533df73",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/data/office/valid.csv"
+        }
+      ]
+    },
+    "resid-base-reg4rec-office": {
+      "label": "reg4rec-style office base checkpoint",
+      "kind": "base",
+      "files": [
+        {
+          "path": "resid_sgpo_release/reg4rec-style/office/checkpoints/base/gr.pt",
+          "size": 3708033,
+          "sha256": "81f1fa2fae76bc52a42de65a484100adaad7814b8d4949f5f335ed64b24543dc",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/office/checkpoints/base/gr.pt"
+        }
+      ]
+    },
+    "resid-rl-reg4rec-office": {
+      "label": "reg4rec-style office RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/aepo.pt",
+          "size": 3713371,
+          "sha256": "8a9c57557f333d20c452e91d8fb8811126a5633d58f470a00556ae4db014e5cb",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/grpo.pt",
+          "size": 3713371,
+          "sha256": "51835db5755e5dc83faa89d02b2256f69f9f8cc8193cbc4db77f95f8566146d5",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/grpo_s.pt",
+          "size": 3713371,
+          "sha256": "ef687a5cab4b9a0e259aaf1dd9bff62d1880b274f5e46141c2ee0a35732c799d",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/gspo.pt",
+          "size": 3713371,
+          "sha256": "b4ea9bd81201683f9d0e8d4bb224e4c87d32f4e7eaa1ae566e4ed9d7e954a6fe",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/gtpo.pt",
+          "size": 3713371,
+          "sha256": "ef687a5cab4b9a0e259aaf1dd9bff62d1880b274f5e46141c2ee0a35732c799d",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/sgpo.pt",
+          "size": 3713371,
+          "sha256": "b7261ce93f74557ee3cc60a9665501724573081877f85c94a4a4190c26ad342f",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    },
+    "resid-sft-reg4rec-office": {
+      "label": "reg4rec-style office SFT + RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/aepo.pt",
+          "size": 3714417,
+          "sha256": "c3ea445910893d090cec8addc424d642df9d2d0ef272eb1a5e0c5106aabfe31d",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/grpo.pt",
+          "size": 3714417,
+          "sha256": "ff7cd25af40544ded9a61f55a13ad3c929fc2778c22886d1527c5eec087bced5",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/grpo_s.pt",
+          "size": 3714605,
+          "sha256": "960dd747d573d33b49822974f7de9fc75e25a5f5b0351515e009b24139ab159d",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/gspo.pt",
+          "size": 3714417,
+          "sha256": "c3abc7337ed5d130524b6664f5f13e46cce530c2cd550db96519c59e5902f2c3",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/gtpo.pt",
+          "size": 3714417,
+          "sha256": "37bf3b50aa5f0d64505d19fab4c6f23c4418d2742c06e2bc675394f6d1864cda",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/sgpo.pt",
+          "size": 3714417,
+          "sha256": "21f0f15113aa1900af00202de56a19d09e1b97de7502af8ff47589c5e7afb796",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/reg4rec-style/office/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    },
+    "resid-base-tiger-office": {
+      "label": "tiger-style office base checkpoint",
+      "kind": "base",
+      "files": [
+        {
+          "path": "resid_sgpo_release/tiger-style/office/checkpoints/base/gr.pt",
+          "size": 4863561,
+          "sha256": "958179bc999141bd6bd101f6c3fa142765938bc908fb2ba22fc08c500f1de3ae",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/office/checkpoints/base/gr.pt"
+        }
+      ]
+    },
+    "resid-rl-tiger-office": {
+      "label": "tiger-style office RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/tiger-style/office/checkpoints/seed42/aepo.pt",
+          "size": 4869163,
+          "sha256": "e197d54067413657fc05d6fee65d2229489b5496bca5a796498930778935b47a",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/office/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/office/checkpoints/seed42/grpo.pt",
+          "size": 4869163,
+          "sha256": "ea5ac622e142e51c7243801023bb40bf8af606f1939840031e91afd11d16f9b3",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/office/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/office/checkpoints/seed42/grpo_s.pt",
+          "size": 4869345,
+          "sha256": "aedac8f9a196391b2b6890402605cfd12cc35d7efe017da75fa6d2e74cd5bd6c",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/office/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/office/checkpoints/seed42/gspo.pt",
+          "size": 4869163,
+          "sha256": "f052f8d20b02d1e113911a202325681d16b115226683a122ea258cc1277666d0",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/office/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/office/checkpoints/seed42/gtpo.pt",
+          "size": 4869163,
+          "sha256": "c9bb87569fcd9d52923962231371319d4d5c87191416b1d1c67605b43c36fa77",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/office/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/tiger-style/office/checkpoints/seed42/sgpo.pt",
+          "size": 4869163,
+          "sha256": "cb77657d33c523edce601c563353dc979be0e55e489a7c31134bb37e0d5724aa",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/57754ea06f207d2081b6ac8d3100125111b62b38/resid_sgpo_release/tiger-style/office/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    },
+    "resid-sft-tiger-office": {
+      "label": "tiger-style office SFT + RL checkpoints",
+      "kind": "weights",
+      "files": [
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/aepo.pt",
+          "size": 4869163,
+          "sha256": "e07a80e6bd1a3e70d24b864b534f786a50241500a0043c2a8e9af9e2eb2be688",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/aepo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/grpo.pt",
+          "size": 4869163,
+          "sha256": "53d678e3a89815fdd7a2c7d0e22e35766522de0691f1fff1b0de30d729398ee3",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/grpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/grpo_s.pt",
+          "size": 4869345,
+          "sha256": "3d4627a61fb225dbf5765b665a31939dba6539aa9c733bf08c63c92f3c78538e",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/grpo_s.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/gspo.pt",
+          "size": 4869163,
+          "sha256": "cd120a75cb0e17bd9fc68f4907a8b7cd09d8ca45c3600b5a3d3a94e0e554b490",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/gspo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/gtpo.pt",
+          "size": 4869163,
+          "sha256": "d3d8926b855241f7eecf73394f9ebb52fbfb40e954dbbc741a4d6ec3e9ec644e",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/gtpo.pt"
+        },
+        {
+          "path": "resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/sgpo.pt",
+          "size": 4869163,
+          "sha256": "bf4ab4708b8781fe3df3ec3fc1efd89836163fb908d13711f5cd43cbaedf0c82",
+          "url": "https://raw.githubusercontent.com/Gabriel-reina/sgpo/bf35326a292dcc6c5ea44de909f5c91502a583c0/resid_sgpo_release/sft+rl/tiger-style/office/checkpoints/seed42/sgpo.pt"
+        }
+      ]
+    }
+  },
+  "experiments": {
+    "qgen": {
+      "train": [
+        "qgen-data"
+      ],
+      "evaluate": [
+        "qgen-data"
+      ]
+    },
+    "rl-reg4rec-industrial": {
+      "train": [
+        "resid-data-industrial",
+        "resid-base-reg4rec-industrial"
+      ],
+      "evaluate": [
+        "resid-data-industrial",
+        "resid-base-reg4rec-industrial",
+        "resid-rl-reg4rec-industrial"
+      ]
+    },
+    "sft-reg4rec-industrial": {
+      "train": [
+        "resid-data-industrial",
+        "resid-base-reg4rec-industrial"
+      ],
+      "evaluate": [
+        "resid-data-industrial",
+        "resid-base-reg4rec-industrial",
+        "resid-sft-reg4rec-industrial"
+      ]
+    },
+    "rl-tiger-industrial": {
+      "train": [
+        "resid-data-industrial",
+        "resid-base-tiger-industrial"
+      ],
+      "evaluate": [
+        "resid-data-industrial",
+        "resid-base-tiger-industrial",
+        "resid-rl-tiger-industrial"
+      ]
+    },
+    "sft-tiger-industrial": {
+      "train": [
+        "resid-data-industrial",
+        "resid-base-tiger-industrial"
+      ],
+      "evaluate": [
+        "resid-data-industrial",
+        "resid-base-tiger-industrial",
+        "resid-sft-tiger-industrial"
+      ]
+    },
+    "rl-reg4rec-office": {
+      "train": [
+        "resid-data-office",
+        "resid-base-reg4rec-office"
+      ],
+      "evaluate": [
+        "resid-data-office",
+        "resid-base-reg4rec-office",
+        "resid-rl-reg4rec-office"
+      ]
+    },
+    "sft-reg4rec-office": {
+      "train": [
+        "resid-data-office",
+        "resid-base-reg4rec-office"
+      ],
+      "evaluate": [
+        "resid-data-office",
+        "resid-base-reg4rec-office",
+        "resid-sft-reg4rec-office"
+      ]
+    },
+    "rl-tiger-office": {
+      "train": [
+        "resid-data-office",
+        "resid-base-tiger-office"
+      ],
+      "evaluate": [
+        "resid-data-office",
+        "resid-base-tiger-office",
+        "resid-rl-tiger-office"
+      ]
+    },
+    "sft-tiger-office": {
+      "train": [
+        "resid-data-office",
+        "resid-base-tiger-office"
+      ],
+      "evaluate": [
+        "resid-data-office",
+        "resid-base-tiger-office",
+        "resid-sft-tiger-office"
+      ]
+    }
+  },
+  "checkpoint_revision": "bf35326a292dcc6c5ea44de909f5c91502a583c0"
+}

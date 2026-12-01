@@ -1,0 +1,139 @@
+{
+  "dataset": "Office_Products",
+  "display_name": "Office TIGER-style SID",
+  "seeds": [
+    42
+  ],
+  "methods": [
+    "grpo",
+    "gspo",
+    "sgpo",
+    "grpo_s",
+    "gtpo",
+    "aepo"
+  ],
+  "steps": 600,
+  "batch": 32,
+  "rollout_samples": 8,
+  "sampling_temperature": 1.0,
+  "sampling": "autoregressive multinomial",
+  "duplicates_allowed": true,
+  "catalog_constraint": false,
+  "evaluation_beam": 20,
+  "learning_rate": 1e-05,
+  "warmup_steps": 20,
+  "scheduler": "cosine600",
+  "clip": 0.1,
+  "kl_coefficient": 0.001,
+  "weight_decay": 0,
+  "gradient_clip": 0.5,
+  "sgpo_c_start": 5.0,
+  "sgpo_c_end": 1,
+  "sgpo_anneal_steps": 600,
+  "aepo_alpha": 0.75,
+  "gtpo_alpha": 0.75,
+  "grpo_s_alpha": 0.5,
+  "optimizer_updates_per_rollout": 1,
+  "dropout_enabled": false,
+  "validation_requests": 4866,
+  "frequency_groups": {
+    "tail": "1..6",
+    "middle": "7..11",
+    "head": ">=12",
+    "zero": "0"
+  },
+  "threads": {
+    "grpo": 4,
+    "gspo": 4,
+    "sgpo": 4,
+    "gtpo": 1,
+    "grpo_s": 1,
+    "aepo": 1
+  },
+  "selected_coefficients": {
+    "sgpo": 5.0,
+    "grpo_s": 0.5,
+    "gtpo": 0.75,
+    "aepo": 0.75
+  },
+  "search_grids": {
+    "sgpo": [
+      1.0,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "grpo_s": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "gtpo": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "aepo": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.75
+    ]
+  },
+  "search_tie_preferences": {
+    "sgpo": 4.0,
+    "grpo_s": 0.5,
+    "gtpo": 0.5,
+    "aepo": 0.3
+  },
+  "selection_metric": "VALID exact overall NDCG@10",
+  "selection_seed": 42,
+  "selection_step": 600,
+  "sgpo_anneal_policy": "total_training_steps",
+  "test_requests": 4866,
+  "report_split": "TEST",
+  "sid_positions": 4,
+  "exclude_eos_from_policy_kl_reward": true,
+  "reward": "(sum(first3_position_matches)+all4_positions_match)/4",
+  "evaluation_matching": "exact",
+  "sgpo_reshape_positions": [
+    1,
+    2,
+    3
+  ],
+  "collision_suffix_advantage": "unmodified sequence advantage",
+  "experiment_scope": "SFT + RL comparison",
+  "grpo_s_reshape_positions": [
+    1,
+    2,
+    3
+  ],
+  "reshape_positions": [
+    1,
+    2,
+    3
+  ],
+  "report_groups": [
+    "all"
+  ],
+  "report_k": [
+    5,
+    10,
+    20
+  ],
+  "rl_weight": 1.0,
+  "loss": "SFT cross entropy + policy loss + .001 reference KL",
+  "shared_split_directory": "data/office",
+  "shared_sid_directory": "tiger-style/office/data",
+  "shared_base_checkpoint": "tiger-style/office/checkpoints/base/gr.pt"
+}

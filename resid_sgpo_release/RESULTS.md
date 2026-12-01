@@ -1,6 +1,6 @@
-# Five-seed RL results
+# RL results
 
-Overall TEST results with exact item matching, beam20 and600updates. Each entry is mean ± sample standard deviation over seeds42–46. HR is percent; NDCG and MRR are raw values. Best mean values within each configuration are bold. Four methods each search six coefficient settings on seed42 VALID NDCG@10; selected coefficients are fixed across the five TEST runs.
+Overall TEST results use exact item matching, beam20 and600updates. HR is percent; NDCG and MRR are raw values. Best values within each table are bold. RL comparison tables report mean ± sample standard deviation over seeds42–46. Component ablations and SFT + RL tables report seed42 results. Four methods each search six coefficient settings on seed42 VALID NDCG@10.
 
 ## REG4Rec-style six-position parallel SID — Industrial
 
@@ -72,4 +72,50 @@ SGPO achieves the best result on 6 of 9 metrics.
 
 **Sequence ratio.** For fast, lightweight training, each freshly sampled rollout batch receives one optimizer update; current and sampling policies therefore coincide when the loss is evaluated, making sequence- and token-ratio SGPO updates gradient-equivalent under this implementation. Industrial GR training can instead reuse each rollout batch for multiple optimizer updates, allowing importance ratios to depart from one and making sequence-level ratio control consequential.
 
-**Training scale.** Adaptive scaling is designed to regulate token-level reshaping magnitude, while annealing progressively reduces reshaping over training. These mechanisms are motivated by long training horizons, large interaction corpora and strongly initialized industrial recommenders; the short Amazon training setup may attenuate their benefits.
+## SFT + RL results
+
+Seed42,600 updates,exact beam20. HR percent; NDCG/MRR unscaled.
+
+### reg4rec-style — Industrial (w=0.3)
+
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GRPO | 9.971321 | 12.861240 | 15.155526 | 0.073467 | 0.082908 | 0.088784 | 0.064630 | 0.068582 | 0.070237 |
+| GSPO | 9.971321 | 12.861240 | 15.155526 | 0.073467 | 0.082908 | 0.088784 | 0.064630 | 0.068582 | 0.070237 |
+| SGPO | **10.037503** | **13.037723** | **15.221707** | **0.074046** | **0.083830** | **0.089411** | **0.065189** | **0.069276** | **0.070839** |
+| GRPO-S | 9.949261 | 12.861240 | **15.221707** | 0.073592 | 0.083092 | 0.089109 | 0.064869 | 0.068838 | 0.070518 |
+| GTPO | 9.993382 | 12.883300 | 15.199647 | 0.073693 | 0.083135 | 0.089064 | 0.064858 | 0.068811 | 0.070479 |
+| AEPO | 9.993382 | 12.861240 | 15.199647 | 0.073552 | 0.082907 | 0.088891 | 0.064674 | 0.068582 | 0.070264 |
+
+### reg4rec-style — Office (w=0.3)
+
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GRPO | 10.686395 | 13.008631 | 15.967941 | 0.087455 | 0.094997 | 0.102471 | 0.081045 | 0.084178 | 0.086222 |
+| GSPO | 10.686395 | 13.008631 | 15.967941 | 0.087455 | 0.094997 | 0.102471 | 0.081045 | 0.084178 | 0.086222 |
+| SGPO | **10.748048** | **13.152487** | **16.132347** | **0.087884** | **0.095660** | **0.103171** | **0.081429** | **0.084639** | **0.086687** |
+| GRPO-S | 10.727497 | 13.049733 | 15.947390 | 0.087655 | 0.095197 | 0.102516 | 0.081179 | 0.084311 | 0.086314 |
+| GTPO | 10.727497 | 13.049733 | 15.947390 | 0.087655 | 0.095191 | 0.102523 | 0.081179 | 0.084306 | 0.086319 |
+| AEPO | 10.686395 | 12.988081 | 16.029593 | 0.087455 | 0.094937 | 0.102601 | 0.081045 | 0.084157 | 0.086246 |
+
+### tiger-style — Industrial (w=1)
+
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GRPO | 10.059563 | **12.177366** | 15.045224 | 0.083963 | 0.090777 | 0.097947 | 0.078495 | 0.081289 | 0.083214 |
+| GSPO | 10.059563 | **12.177366** | 15.045224 | 0.083963 | 0.090777 | 0.097947 | 0.078495 | 0.081289 | 0.083214 |
+| SGPO | **10.081624** | 12.133245 | **15.067284** | **0.084335** | **0.090933** | **0.098285** | **0.078925** | **0.081628** | **0.083612** |
+| GRPO-S | 10.015442 | 12.155306 | 15.045224 | 0.083773 | 0.090658 | 0.097888 | 0.078381 | 0.081204 | 0.083147 |
+| GTPO | 9.971321 | 12.111185 | 15.001103 | 0.083589 | 0.090500 | 0.097751 | 0.078278 | 0.081127 | 0.083087 |
+| AEPO | 9.971321 | 12.111185 | 15.001103 | 0.083602 | 0.090530 | 0.097763 | 0.078293 | 0.081158 | 0.083104 |
+
+### tiger-style — Office (w=1)
+
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GRPO | 11.796136 | 13.871763 | **16.337855** | 0.098856 | 0.105558 | 0.111727 | 0.092492 | 0.095254 | 0.096917 |
+| GSPO | 11.796136 | 13.871763 | **16.337855** | 0.098856 | 0.105560 | 0.111725 | 0.092492 | 0.095257 | 0.096916 |
+| SGPO | **11.919441** | **13.892314** | 16.173448 | **0.099961** | **0.106349** | **0.112064** | **0.093557** | **0.096200** | **0.097742** |
+| GRPO-S | 11.837238 | 13.851212 | 16.276202 | 0.098987 | 0.105486 | 0.111557 | 0.092547 | 0.095223 | 0.096860 |
+| GTPO | 11.755035 | 13.830662 | 16.255651 | 0.098547 | 0.105293 | 0.111373 | 0.092225 | 0.095031 | 0.096676 |
+| AEPO | 11.775586 | 13.851212 | 16.296753 | 0.098841 | 0.105582 | 0.111700 | 0.092547 | 0.095349 | 0.096997 |

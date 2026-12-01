@@ -1,5 +1,14 @@
 # Industrial: six-method policy optimization
 
+From the repository root, download this experiment with:
+
+```bash
+python setup_inputs.py --experiment rl-reg4rec-industrial
+```
+
+Use `--purpose train` to download only the shared data and base weights.
+
+
 The Amazon Industrial_and_Scientific experiment uses a Transformer encoder–decoder with fixed parallel6×16 SIDs. Six advantage/policy objectives share the same initialization, reward, rollout and common training settings. Four method-specific coefficients are selected by six-setting VALID searches; the main comparison reports TEST results over seeds42–46 at600updates.
 
 ## Install and verify

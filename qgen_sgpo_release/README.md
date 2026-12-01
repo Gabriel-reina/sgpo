@@ -1,5 +1,12 @@
 # Query Generation for Document Retrieval: GRPO / GSPO / SGPO
 
+From the repository root, download the fixed experiment data:
+
+```bash
+python setup_inputs.py --experiment qgen
+```
+
+
 **GRPO / GSPO / SGPO** for LLM query generation (Rec-R1 style). Given a user's interaction history, the model generates a query for BM25 product retrieval and learns from the retrieval reward.
 
 Base model: **Qwen2.5-3B-Instruct**.
