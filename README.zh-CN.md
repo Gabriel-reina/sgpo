@@ -24,3 +24,26 @@ python evaluate.py --all --split test --output runs/evaluation
 - `resid_sgpo_release/sft+rl/`：联合训练的代码、搜参记录与结果。
 
 每个实验目录中的 README 提供训练和评估命令。权重自动恢复到对应的 `checkpoints/` 目录，两个数据集的划分共享在 `resid_sgpo_release/data/` 中。
+
+## 致谢
+
+感谢以下开源项目：
+
+- [ROLL](https://github.com/alibaba/ROLL)：面向大语言模型强化学习的高效、易用扩展库。
+- [MiniOneRec](https://github.com/AkaliKong/MiniOneRec)：开源生成式推荐框架。
+- [ReSID](https://github.com/FuCongResearchSquad/ReSID)：推荐原生的 Semantic ID 框架。
+
+## 引用
+
+如果我们的工作对你有帮助，欢迎引用：
+
+```bibtex
+@inproceedings{
+zou2026stable,
+title={Stable and Granular Policy Optimization for Generative Recommendation},
+author={Muyu Zou and Haibo Xing and Hao Deng and Zhezheng Hao and Jinxin Hu and Jiawei Chen and Yun Chen and Yu Zhang and Xiaoyi Zeng},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
+url={https://openreview.net/forum?id=KqTAFaifPA}
+}
+```

@@ -142,3 +142,26 @@ Then the rest of the release:
 ## Git history
 
 Use `git clone --depth 1 https://github.com/Gabriel-reina/sgpo.git` for a lightweight checkout. Data and weights are no longer tracked in the current tree; older commits remain available. Download resources with `setup_inputs.py`.
+
+## Acknowledgements
+
+We gratefully acknowledge the following open-source projects, which this release benefits from:
+
+- [ROLL](https://github.com/alibaba/ROLL): an efficient and user-friendly scaling library for reinforcement learning with large language models.
+- [MiniOneRec](https://github.com/AkaliKong/MiniOneRec): an open-source framework for scaling generative recommendation.
+- [ReSID](https://github.com/FuCongResearchSquad/ReSID): a recommendation-native semantic ID framework for recsys-native encoding and semantic quantization.
+
+## Citation
+
+If you find our work useful, please cite:
+
+```bibtex
+@inproceedings{
+zou2026stable,
+title={Stable and Granular Policy Optimization for Generative Recommendation},
+author={Muyu Zou and Haibo Xing and Hao Deng and Zhezheng Hao and Jinxin Hu and Jiawei Chen and Yun Chen and Yu Zhang and Xiaoyi Zeng},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
+url={https://openreview.net/forum?id=KqTAFaifPA}
+}
+```
