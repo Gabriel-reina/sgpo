@@ -1,6 +1,17 @@
 # SID-based policy optimization
 
-[RESULTS.md](RESULTS.md) contains the RL comparisons, component ablations and SFT + RL results. The four SFT + RL tables follow the ablations; validation searches are linked below.
+The main experiments compare six RL methods—GRPO, GSPO, SGPO, GRPO-S, GTPO and AEPO—across two SID configurations and two datasets. [RESULTS.md](RESULTS.md) presents the five-seed RL comparisons and component ablations, followed by additional SFT + RL results.
+
+## RL experiments
+
+All methods share the starting checkpoint, reward, sampling procedure and training budget within each configuration. SGPO, GRPO-S, GTPO and AEPO each search six coefficient settings on seed42 VALID NDCG@10 at step600. The selected settings are evaluated on TEST across seeds42–46, with means, sample standard deviations and paired tests.
+
+| SID configuration | Dataset | Reproduction | VALID search | Five-seed TEST and statistics |
+|---|---|---|---|---|
+| REG4Rec-style, parallel six-position | Industrial | [README](reg4rec-style/industrial/README.md) | [Search](reg4rec-style/industrial/references/search.md) | [Results](reg4rec-style/industrial/references/results.md) |
+| REG4Rec-style, parallel six-position | Office | [README](reg4rec-style/office/README.md) | [Search](reg4rec-style/office/references/search.md) | [Results](reg4rec-style/office/references/results.md) |
+| TIGER-style, serial four-position | Industrial | [README](tiger-style/industrial/README.md) | [Search](tiger-style/industrial/references/search.md) | [Results](tiger-style/industrial/references/results.md) |
+| TIGER-style, serial four-position | Office | [README](tiger-style/office/README.md) | [Search](tiger-style/office/references/search.md) | [Results](tiger-style/office/references/results.md) |
 
 ```text
 resid_sgpo_release/
@@ -26,9 +37,9 @@ resid_sgpo_release/
 
 ## Download resources
 
-From the repository root, run `python setup_inputs.py --experiment sft-reg4rec-industrial` or choose another experiment with `--list`. Use `--purpose train` for shared data and the base checkpoint, or the default `--purpose evaluate` to include the six final weights.
+From the repository root, run `python setup_inputs.py --experiment rl-reg4rec-industrial` or choose another experiment with `--list`. Use `--purpose train` for shared data and the base checkpoint, or the default `--purpose evaluate` to include the six final weights.
 
-## SFT + RL
+## Additional experiment: SFT + RL
 
 | SID configuration | Dataset | w | Reproduction | VALID search | TEST results |
 |---|---|---:|---|---|---|
@@ -37,10 +48,4 @@ From the repository root, run `python setup_inputs.py --experiment sft-reg4rec-i
 | TIGER-style | Industrial | 1 | [README](sft+rl/tiger-style/industrial/README.md) | [Search](sft+rl/tiger-style/industrial/references/search.md) | [Results](sft+rl/tiger-style/industrial/references/results.md) |
 | TIGER-style | Office | 1 | [README](sft+rl/tiger-style/office/README.md) | [Search](sft+rl/tiger-style/office/references/search.md) | [Results](sft+rl/tiger-style/office/references/results.md) |
 
-The loss is SFT cross entropy + w policy loss + 0.001 reference KL. Four coefficient-based methods each search six configurations on seed42, selecting by final VALID NDCG@10 at600updates. All methods share the reward, rollout budget and optimizer settings within each configuration. Evaluation uses exact beam20.
-
-SFT + RL reuses the existing shared CSVs, SID mappings and base checkpoints. Its six final method weights per configuration are stored in `sft+rl/{style}/{dataset}/checkpoints/seed42/{grpo,gspo,sgpo,grpo_s,gtpo,aepo}.pt`. The package contains24 final RL weights. Each dataset README provides commands for training, searching and evaluating.
-
-## RL experiments
-
-Existing RL experiments remain in [reg4rec-style/industrial](reg4rec-style/industrial/README.md), [reg4rec-style/office](reg4rec-style/office/README.md), [tiger-style/industrial](tiger-style/industrial/README.md) and [tiger-style/office](tiger-style/office/README.md). Each includes its own training setup, search records, results and checkpoints.
+The loss is SFT cross entropy + w policy loss + 0.001 reference KL. These seed42 experiments use the same six-setting validation search and exact beam20 evaluation. They reuse the shared CSVs, SID mappings and base checkpoints; final weights are in `sft+rl/{style}/{dataset}/checkpoints/seed42/`. Each dataset README provides the commands and complete records.
