@@ -6,7 +6,7 @@ The SID construction and GR backbone code used in the paper comes from our comme
 
 ### Public experiments
 
-All methods share the same initialization, reward, sampling procedure, and training budget. Each method requiring coefficient tuning receives six configurations. We select the configuration with the highest validation NDCG@10 and freeze it for TEST. The RL experiments report five random seeds; the SFT + RL experiments report seed42.
+All methods share the same initialization, reward, sampling procedure, and training budget. Each method requiring coefficient tuning receives six configurations. We select the configuration with the highest validation NDCG@10 and freeze it for TEST. The main RL comparison reports five random seeds. Additional SFT + RL experiments report seed42.
 
 For AEPO, GTPO, and GRPO-S, we retain each method’s core advantage-weighting rule and apply it within the same SID-generation training loop, with shared SID-specific handling. This lets us directly compare different advantage-weighting mechanisms in GR.
 
@@ -37,19 +37,23 @@ python setup_inputs.py
 The Git checkout contains code, configurations and experiment records. Data and model weights are downloaded separately, with fixed SHA-256 checksums. Choose only the experiment you want:
 
 ```bash
-python setup_inputs.py --experiment sft-reg4rec-industrial
-python setup_inputs.py --experiment sft-tiger-office
+python setup_inputs.py --experiment rl-reg4rec-industrial
+python setup_inputs.py --experiment rl-tiger-office
 ```
 
 For training, download the dataset and common base checkpoint:
 
 ```bash
-python setup_inputs.py --experiment sft-reg4rec-industrial --purpose train
+python setup_inputs.py --experiment rl-reg4rec-industrial --purpose train
 ```
 
 Use `--all` to download all released resources. `--check` verifies the requested files without downloading them.
 
-The SFT + RL experiments are in `resid_sgpo_release/sft+rl/{reg4rec-style,tiger-style}/{industrial,office}`. REG4Rec-style uses w=0.3 and TIGER-style uses w=1. Their validation searches and TEST results are linked from [the ReSID guide](resid_sgpo_release/README.md), with final tables after the component ablations in [RESULTS.md](resid_sgpo_release/RESULTS.md).
+## SID-based RL experiments
+
+The SID-based comparison spans **two backbones × two datasets**: for each of the **REG4Rec-style parallel six-position** and **TIGER-style serial four-position** SID families we run both Amazon **Industrial_and_Scientific** and **Office_Products**, giving four independent configurations.
+
+Within every configuration we compare **six RL methods** — GRPO, GSPO, **SGPO**, GRPO-S, GTPO and AEPO — under an identical supervised initialization, reward, rollout and optimization protocol. Every method with tunable coefficients (SGPO, GRPO-S, GTPO and AEPO) is grid-searched over six coefficient settings on seed42 VALID overall exact NDCG@10 at step600; the selected coefficients are frozen and reported on TEST across seeds 42–46, together with best-versus-runner-up paired two-sided t-tests. GRPO and GSPO are evaluated at their fixed common settings. Full numbers are in [`resid_sgpo_release/RESULTS.md`](resid_sgpo_release/RESULTS.md).
 
 ## Repository map
 
@@ -101,15 +105,9 @@ industrial/ or office/
   tests/
 ```
 
-## SID-based RL experiments
-
-The SID-based comparison spans **two backbones × two datasets**: for each of the **REG4Rec-style parallel six-position** and **TIGER-style serial four-position** SID families we run both Amazon **Industrial_and_Scientific** and **Office_Products**, giving four independent configurations.
-
-Within every configuration we compare **six RL methods** — GRPO, GSPO, **SGPO**, GRPO-S, GTPO and AEPO — under an identical supervised initialization, reward, rollout and optimization protocol. Every method with tunable coefficients (SGPO, GRPO-S, GTPO and AEPO) is grid-searched over six coefficient settings on seed42 VALID overall exact NDCG@10 at step600; the selected coefficients are frozen and reported on TEST across seeds 42–46, together with best-versus-runner-up paired two-sided t-tests. The SFT + RL tables report the separate seed42 experiments. GRPO and GSPO are evaluated at their fixed common settings. Full numbers are in [`resid_sgpo_release/RESULTS.md`](resid_sgpo_release/RESULTS.md).
-
 ## Checkpoint locations
 
-Run the download command for the selected experiment before evaluation. The commands restore weights to the paths below. SFT + RL adds 24 final weights under `resid_sgpo_release/sft+rl/{style}/{dataset}/checkpoints/seed42/`.
+Run the download command for the selected RL experiment before evaluation. The commands restore weights to the paths below.
 
 The original RL checkpoint downloads contain **28 `.pt` files**: one supervised base and six final seed42 RL models for each of the four configurations. Each released RL checkpoint is the actual 600-step model used in the five-seed comparison.
 
@@ -122,6 +120,10 @@ The original RL checkpoint downloads contain **28 `.pt` files**: one supervised 
 | Rec-R1-style | base model path set by `QGEN_PRETRAIN` | trained model directories selected in the evaluation command | `qgen_sgpo_release/checkpoints/<exp_name>/checkpoint-599/` |
 
 From any leaf directory, the command `python train.py --method sgpo --seed 42 --output runs/sgpo-seed42` saves `sgpo-step100.pt` through `sgpo-step600.pt`, validation metrics and training logs under that output directory. The comparison uses `sgpo-step600.pt`. Only seed42 writes checkpoint files; all five seeds retain logs, validation histories and `test-final600.json`.
+
+## Additional experiment: SFT + RL
+
+SFT + RL adds supervised cross entropy to the policy objective. These seed42 experiments use w=0.3 for REG4Rec-style and w=1 for TIGER-style. Reproduction commands, validation searches and TEST results are linked from [the ReSID guide](resid_sgpo_release/README.md#additional-experiment-sft--rl). The four tables follow the RL comparisons and component ablations in [RESULTS.md](resid_sgpo_release/RESULTS.md). Final weights are restored to `resid_sgpo_release/sft+rl/{style}/{dataset}/checkpoints/seed42/`.
 
 ## Start here
 
