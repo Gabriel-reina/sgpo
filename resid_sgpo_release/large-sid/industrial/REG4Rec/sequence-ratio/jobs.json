@@ -1,0 +1,92 @@
+[
+  {
+    "seed": 42,
+    "method": "grpo_s",
+    "name": "seed42-grpo_s",
+    "coefficient": 0.1,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 42,
+    "method": "gtpo",
+    "name": "seed42-gtpo",
+    "coefficient": 0.25,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 42,
+    "method": "aepo",
+    "name": "seed42-aepo",
+    "coefficient": 0.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 43,
+    "method": "grpo_s",
+    "name": "seed43-grpo_s",
+    "coefficient": 0.1,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 43,
+    "method": "gtpo",
+    "name": "seed43-gtpo",
+    "coefficient": 0.25,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 43,
+    "method": "aepo",
+    "name": "seed43-aepo",
+    "coefficient": 0.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 44,
+    "method": "grpo_s",
+    "name": "seed44-grpo_s",
+    "coefficient": 0.1,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 44,
+    "method": "gtpo",
+    "name": "seed44-gtpo",
+    "coefficient": 0.25,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  },
+  {
+    "seed": 44,
+    "method": "aepo",
+    "name": "seed44-aepo",
+    "coefficient": 0.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05
+  }
+]

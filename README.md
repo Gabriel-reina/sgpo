@@ -1,154 +1,123 @@
-# SGPO: Stable and Granular Policy Optimization
+# SGPO
 
-## Public Implementation and Experimental Setup
+**English** · [简体中文](README.zh-CN.md)
 
-The SID construction and GR backbone code used in the paper comes from our commercial production system, which serves a substantial share of live traffic and contributes materially to business revenue. We therefore cannot release that code. We release the core SGPO algorithm and provide a separate public implementation: we train SIDs from item embeddings released by MiniOneRec and use a small, standard Transformer encoder–decoder as the GR backbone. The release includes training and evaluation scripts and experiment records, with data and model checkpoints available through the download tool.
+## Public implementation and production training
 
-### Public experiments
+The SID construction and generative recommendation (GR) backbone code used in the paper comes from our production recommender. That system serves a substantial share of live traffic and is an important source of company revenue, so we cannot release those two parts of the codebase.
 
-All methods share the same initialization, reward, sampling procedure, and training budget. Each method requiring coefficient tuning receives six configurations. We select the configuration with the highest validation NDCG@10 and freeze it for TEST. The main RL comparison reports five random seeds. Additional SFT + RL experiments report seed42.
+To make SGPO reproducible and easier to build on, we release experiment code, results, and model checkpoints. For SID-based recommendation, we train SIDs from MiniOneRec’s public item embeddings and use a lightweight Transformer encoder–decoder. We compare RL methods across SID configurations and datasets and include component ablations and SFT + RL experiments. We also evaluate SGPO on Rec-R1 query generation for document retrieval to test how it transfers beyond SID-based recommendation. The experiment links below lead to results and reproduction instructions.
 
-For AEPO, GTPO, and GRPO-S, we retain each method’s core advantage-weighting rule and apply it within the same SID-generation training loop, with shared SID-specific handling. This lets us directly compare different advantage-weighting mechanisms in GR.
+Production training uses a PS-worker architecture and wide-beam search. Generating rollouts is expensive, so each batch can be reused for multiple updates. That is where we observed gradient spikes with GRPO. The public implementation runs the same type of SID retrieval task with a smaller model and a simpler training loop.
 
-To keep the experiments inexpensive to run, the public implementation performs one optimizer update per freshly sampled rollout batch. At the time of that update, the current policy is identical to the sampling policy, so both token-level and sequence-level importance ratios equal one. Under our implementation, GRPO and GSPO consequently have the same policy gradient, which explains their similar results and gradient curves.
+[sgpo_core](sgpo_core/) · Reusable SGPO algorithm code for sequence-level ratios, advantage reshaping, and stability control.
 
-These experiments focus on token-level advantage reshaping. Replacing SGPO’s sequence ratio with token ratios also gives the same policy gradient under this protocol, so we do not run a redundant ablation. SAPO, which focuses on soft gating of importance ratios, is not included in this comparison. Reusing each rollout batch for multiple updates would provide a more informative setting for comparing ratio-based mechanisms.
+## Shallow clone and resources
 
-All RL methods start from the same supervised checkpoint and are compared under shared training conditions. We also release the common initialization so that users can evaluate it directly or use it for further training.
-
-### Differences from production training
-
-Our production recommender uses a parameter-server (PS)-worker architecture: parameter servers hold large embedding tables, while GPU workers train the model. GR generates candidates through large-beam tree search, making rollout refresh expensive. Production training therefore reuses precomputed trajectories and their old-policy log-probabilities across multiple updates. Compared with LLM RL setups that refresh rollouts frequently, this allows a larger gap to develop between the current and sampling policies.
-
-As training proceeds, the current policy moves away from the policy that generated the trajectories. A token with a very small old-policy probability can then acquire a large token-level importance ratio, giving individual positions excessive update weights. We observed pronounced gradient spikes and fluctuations with GRPO in production training. This motivated SGPO’s use of a sequence-level ratio, which shares an update weight across the trajectory.
-
-SID retrieval also differs from ordinary text generation. Beam search retains only a small set of item paths. Confident tokens on positive-advantage trajectories need reinforcement, while confident tokens on negative-advantage trajectories need stronger penalties. SGPO therefore combines the sequence-level ratio with token-level advantage reshaping based on confidence and the sign of the trajectory advantage.
-
-Adaptive scaling controls the magnitude of this reshaping, while annealing reduces its strength later in training. Production runs differ from the public experiments in training duration, data scale, and model initialization, and these conditions affect the benefits of each mechanism. The smaller Amazon datasets and shorter runs provide an accessible setting for evaluating and reproducing SGPO.
-
-## Download code, data and checkpoints
-
-```bash
+```sh
 git clone --depth 1 https://github.com/Gabriel-reina/sgpo.git
 cd sgpo
-python setup_inputs.py
 ```
 
-The Git checkout contains code, configurations and experiment records. Data and model weights are downloaded separately, with fixed SHA-256 checksums. Choose only the experiment you want:
+Retrieve large-SID inputs and archived weights as needed using the [download instructions](resid_sgpo_release/large-sid/industrial/README.md). Run `python setup_inputs.py --help` for other experiment resources.
 
-```bash
-python setup_inputs.py --experiment rl-reg4rec-industrial
-python setup_inputs.py --experiment rl-tiger-office
-```
+## Main results from the public repository
 
-For training, download the dataset and common base checkpoint:
+### Industrial · Large-SID REG4Rec
 
-```bash
-python setup_inputs.py --experiment rl-reg4rec-industrial --purpose train
-```
+TEST scores (%) for the released checkpoints. See the [full three-run report and statistical tests](resid_sgpo_release/large-sid/industrial/REG4Rec-RESULTS.md).
 
-Use `--all` to download all released resources. `--check` verifies the requested files without downloading them.
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Pretrain | 9.5081 | 12.3759 | 14.6702 | 7.0239 | 7.9587 | 8.5416 | 6.1924 | 6.5824 | 6.7441 |
+| GRPO | 9.2433 | 12.1112 | 14.3393 | 7.0085 | 7.9439 | 8.5102 | 6.2545 | 6.6453 | 6.8025 |
+| GSPO | 8.7580 | 11.2067 | 12.5524 | 6.7020 | 7.5041 | 7.8514 | 6.0067 | 6.3437 | 6.4429 |
+| GRPO-S | 9.3316 | 12.0450 | 14.3614 | 7.0568 | 7.9449 | 8.5372 | 6.2916 | 6.6644 | 6.8306 |
+| GTPO | 9.3095 | 12.1112 | 14.3393 | 6.9982 | 7.9115 | 8.4789 | 6.2214 | 6.6026 | 6.7605 |
+| AEPO | 9.2654 | 12.0891 | 14.2731 | 7.0066 | 7.9301 | 8.4862 | 6.2460 | 6.6333 | 6.7880 |
+| SAPO | 8.7801 | 11.2067 | 12.5303 | 6.7087 | 7.5034 | 7.8448 | 6.0085 | 6.3424 | 6.4399 |
+| SGPO | **9.7507** | **12.7068** | **15.3320** | **7.1796** | **8.1272** | **8.7882** | **6.3214** | **6.7077** | **6.8879** |
 
-## SID-based RL experiments
+#### Component ablations
 
-The SID-based comparison spans **two backbones × two datasets**: for each of the **REG4Rec-style parallel six-position** and **TIGER-style serial four-position** SID families we run both Amazon **Industrial_and_Scientific** and **Office_Products**, giving four independent configurations.
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SGPO | **9.7507** | **12.7068** | 15.3320 | **7.1796** | **8.1272** | **8.7882** | **6.3214** | **6.7077** | **6.8879** |
+| w/o exploitation | 9.3095 | 12.0891 | 14.0084 | 7.0063 | 7.9272 | 8.4193 | 6.2295 | 6.6224 | 6.7612 |
+| w/o exploration | 8.0521 | 9.9713 | 11.1185 | 6.1791 | 6.8135 | 7.1051 | 5.5405 | 5.8101 | 5.8911 |
+| w/o stability control | 8.9345 | 11.6920 | 13.7216 | 6.5474 | 7.4509 | 7.9666 | 5.7493 | 6.1293 | 6.2723 |
+| w/o annealing | 9.5522 | 12.5303 | **15.5747** | 6.9149 | 7.8707 | 8.6348 | 6.0335 | 6.4239 | 6.6308 |
+| w/o sequence ratio | 9.3316 | 12.1994 | 14.6481 | 6.9466 | 7.8816 | 8.5031 | 6.1460 | 6.5363 | 6.7083 |
+| With entropy | 8.8021 | 11.3170 | 12.6406 | 6.6975 | 7.5210 | 7.8614 | 5.9865 | 6.3323 | 6.4289 |
 
-Within every configuration we compare **six RL methods** — GRPO, GSPO, **SGPO**, GRPO-S, GTPO and AEPO — under an identical supervised initialization, reward, rollout and optimization protocol. Every method with tunable coefficients (SGPO, GRPO-S, GTPO and AEPO) is grid-searched over six coefficient settings on seed42 VALID overall exact NDCG@10 at step600; the selected coefficients are frozen and reported on TEST across seeds 42–46, together with best-versus-runner-up paired two-sided t-tests. GRPO and GSPO are evaluated at their fixed common settings. Full numbers are in [`resid_sgpo_release/RESULTS.md`](resid_sgpo_release/RESULTS.md).
+#### Sequence-ratio controls
 
-## Repository map
+SGPO leads all three controls on all nine metrics. [Full results](resid_sgpo_release/large-sid/industrial/REG4Rec-RESULTS.md#sequence-ratio-controls) [Reproduce and download checkpoints](resid_sgpo_release/large-sid/industrial/README.md#reg4rec-sequence-ratio-controls).
 
-```text
-SGPO/
-├── README.md
-├── LICENSE
-├── tools/                         # resource downloads and checksums
-├── tests/                         # resource-download tests
-├── sgpo_core/                     # core policy objectives
-├── resid_sgpo_release/
-│   ├── README.md
-│   ├── RESULTS.md                 # RL comparisons, ablations and SFT + RL
-│   ├── data/                      # shared CSVs, restored by the downloader
-│   ├── reg4rec-style/
-│   │   ├── industrial/
-│   │   └── office/
-│   ├── tiger-style/
-│   │   ├── industrial/
-│   │   └── office/
-│   └── sft+rl/
-│       ├── reg4rec-style/{industrial,office}/
-│       └── tiger-style/{industrial,office}/
-└── qgen_sgpo_release/
-    ├── README.md
-    ├── qgen_sgpo/
-    ├── examples/
-    ├── data/                      # JSONL files, restored by the downloader
-    ├── patches/
-    └── tools/
-```
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SGPO | **9.7507** | **12.7068** | **15.3320** | **7.1796** | **8.1272** | **8.7882** | **6.3214** | **6.7077** | **6.8879** |
+| GRPO-S + sequence ratio | 8.9786 | 11.5597 | 13.0377 | 6.7814 | 7.6243 | 8.0046 | 6.0416 | 6.3943 | 6.5023 |
+| GTPO + sequence ratio | 8.9345 | 11.4053 | 12.8833 | 6.7647 | 7.5740 | 7.9533 | 6.0332 | 6.3732 | 6.4804 |
+| AEPO + sequence ratio | 8.8904 | 11.3391 | 12.6848 | 6.7140 | 7.5185 | 7.8679 | 5.9802 | 6.3196 | 6.4205 |
 
-Each original RL directory (`reg4rec-style` / `tiger-style` × `industrial` / `office`) uses the layout below. SFT + RL directories reuse the shared data, SID mappings and base weights; see their dataset READMEs.
+Under the public training setup, adding sequence ratios to GRPO-S, GTPO, and AEPO yields no consistent gain. In our PS-worker production setup, we observed gradient spikes with token-level ratios. However, the public ablation shows why the sequence ratio still matters for SGPO itself: replacing it with token-level ratios lowers all nine metrics.
 
-```text
-industrial/ or office/
-  README.md
-  train.py / tune.py / run_all.py
-  evaluate.py / statistics.py / verify.py
-  rollout.py / objectives.py / entropy_objectives.py
-  runtime.py / config.json / requirements.txt
-  data/                               # configuration-specific SID mapping
-  resid_gr/                           # Transformer GR and exact retrieval
-  checkpoints/
-    base/gr.pt                        # shared supervised initialization
-    seed42/{grpo,gspo,sgpo,grpo_s,gtpo,aepo}.pt
-    index.json                        # weight hashes and selected coefficients
-  references/                         # VALID searches, selected parameters, per-seed TEST and statistics
-  tests/
-```
+#### How SGPO differs from existing RL methods
 
-## Checkpoint locations
+1. **RL training commonly encourages exploration. SGPO treats advantages asymmetrically: positive advantages encourage exploitation, and negative advantages encourage exploration.** Entropy-guided methods such as GTPO, GRPO-S, and AEPO use entropy to allocate update weight and guide exploration. SGPO handles positive- and negative-advantage paths differently. It reinforces high-confidence tokens on positive paths to exploit choices that worked, and penalizes high-confidence tokens on negative paths to give alternatives a chance to enter the beam.
+2. **Entropy is commonly used to guide exploration in RL, but SGPO uses the selected token’s log probability instead of entropy to reshape advantages.** GTPO, GRPO-S, and AEPO use entropy to measure uncertainty over the token distribution. SID beam search ranks paths by the accumulated log probabilities of the selected tokens. Two distributions with the same entropy can give the chosen token very different probabilities, so SGPO uses that token’s log probability to redistribute advantage.
+3. **Token-level ratios are common in RL. SGPO uses a sequence-level ratio while retaining token-level advantages.** GRPO-style methods compute a ratio per token. GSPO uses a sequence-level ratio and a sequence-level advantage. SGPO shares one ratio across the path and assigns different advantages to its tokens. This controls the update weight for the complete SID while giving specific feedback to the decisions that affect beam ranking.
 
-Run the download command for the selected RL experiment before evaluation. The commands restore weights to the paths below.
+The ablations support SGPO’s component choices. Full SGPO achieves the best results on most metrics across multiple runs, with gains from each component varying by metric.
 
-The original RL checkpoint downloads contain **28 `.pt` files**: one supervised base and six final seed42 RL models for each of the four configurations. Each released RL checkpoint is the actual 600-step model used in the five-seed comparison.
 
-| Experiment | Starting-weight paths | Final-weight paths | Newly trained checkpoints |
-|---|---|---|---|
-| REG4Rec-style / Industrial | `resid_sgpo_release/reg4rec-style/industrial/checkpoints/base/gr.pt` | `resid_sgpo_release/reg4rec-style/industrial/checkpoints/seed42/{grpo,gspo,sgpo,grpo_s,gtpo,aepo}.pt` | the directory passed to `train.py --output` |
-| REG4Rec-style / Office | `resid_sgpo_release/reg4rec-style/office/checkpoints/base/gr.pt` | `resid_sgpo_release/reg4rec-style/office/checkpoints/seed42/{grpo,gspo,sgpo,grpo_s,gtpo,aepo}.pt` | the directory passed to `train.py --output` |
-| TIGER-style / Industrial | `resid_sgpo_release/tiger-style/industrial/checkpoints/base/gr.pt` | `resid_sgpo_release/tiger-style/industrial/checkpoints/seed42/{grpo,gspo,sgpo,grpo_s,gtpo,aepo}.pt` | the directory passed to `train.py --output` |
-| TIGER-style / Office | `resid_sgpo_release/tiger-style/office/checkpoints/base/gr.pt` | `resid_sgpo_release/tiger-style/office/checkpoints/seed42/{grpo,gspo,sgpo,grpo_s,gtpo,aepo}.pt` | the directory passed to `train.py --output` |
-| Rec-R1-style | base model path set by `QGEN_PRETRAIN` | trained model directories selected in the evaluation command | `qgen_sgpo_release/checkpoints/<exp_name>/checkpoint-599/` |
+### Rec-R1
 
-From any leaf directory, the command `python train.py --method sgpo --seed 42 --output runs/sgpo-seed42` saves `sgpo-step100.pt` through `sgpo-step600.pt`, validation metrics and training logs under that output directory. The comparison uses `sgpo-step600.pt`. Only seed42 writes checkpoint files; all five seeds retain logs, validation histories and `test-final600.json`.
+Mean scores over four runs at step 599. [Rec-R1](qgen_sgpo_release/README.md)
 
-## Additional experiment: SFT + RL
+| Method | HR@5 | HR@10 | HR@20 | NDCG@5 | NDCG@10 | NDCG@20 | MRR@5 | MRR@10 | MRR@20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GRPO | **0.11827** | 0.14817 | **0.17658** | 0.08619 | 0.09574 | 0.10298 | 0.07548 | 0.07935 | 0.08136 |
+| GSPO | 0.11562 | 0.14701 | 0.17624 | 0.08211 | 0.09221 | 0.09970 | 0.07092 | 0.07505 | 0.07716 |
+| SGPO | 0.11822 | **0.14855** | 0.17437 | **0.08807** | **0.09783** | **0.10441** | **0.07800** | **0.08200** | **0.08383** |
 
-SFT + RL adds supervised cross entropy to the policy objective. These seed42 experiments use w=0.3 for REG4Rec-style and w=1 for TIGER-style. Reproduction commands, validation searches and TEST results are linked from [the ReSID guide](resid_sgpo_release/README.md#additional-experiment-sft--rl). The four tables follow the RL comparisons and component ablations in [RESULTS.md](resid_sgpo_release/RESULTS.md). Final weights are restored to `resid_sgpo_release/sft+rl/{style}/{dataset}/checkpoints/seed42/`.
+## Experiment index
 
-## Start here
+### Core experiments: results and reproduction
 
-SID-based experiments first:
+- **Large-SID REG4Rec RL** · [Industrial results](resid_sgpo_release/large-sid/industrial/REG4Rec-RESULTS.md) · [Run and restore checkpoints](resid_sgpo_release/large-sid/industrial/README.md#reg4rec)
+- **Large-SID TIGER RL** · [Industrial results](resid_sgpo_release/large-sid/industrial/TIGER-RESULTS.md) · [Reproduction](resid_sgpo_release/large-sid/industrial/README.md#tiger)
+- **Rec-R1** · [Results](qgen_sgpo_release/README.md#results-four-seeds-step599-val-4532) · [Reproduction](qgen_sgpo_release/README.md#reproduction)
 
-- SID-based experiments: [`resid_sgpo_release/README.md`](resid_sgpo_release/README.md).
-- Five-seed results: [`resid_sgpo_release/RESULTS.md`](resid_sgpo_release/RESULTS.md).
-- REG4Rec-style Industrial: [reproduction](resid_sgpo_release/reg4rec-style/industrial/README.md) · [VALID search](resid_sgpo_release/reg4rec-style/industrial/references/search.md) · [results](resid_sgpo_release/reg4rec-style/industrial/references/results.md).
-- REG4Rec-style Office: [reproduction](resid_sgpo_release/reg4rec-style/office/README.md) · [VALID search](resid_sgpo_release/reg4rec-style/office/references/search.md) · [results](resid_sgpo_release/reg4rec-style/office/references/results.md).
-- TIGER-style Industrial: [reproduction](resid_sgpo_release/tiger-style/industrial/README.md) · [VALID search](resid_sgpo_release/tiger-style/industrial/references/search.md) · [results](resid_sgpo_release/tiger-style/industrial/references/results.md).
-- TIGER-style Office: [reproduction](resid_sgpo_release/tiger-style/office/README.md) · [VALID search](resid_sgpo_release/tiger-style/office/references/search.md) · [results](resid_sgpo_release/tiger-style/office/references/results.md).
+### Other experiments: results and reproduction
 
-Then the rest of the release:
+- **REG4Rec backbone-depth robustness** · [Results](resid_sgpo_release/large-sid/industrial/backbone-depth/RESULTS.md) · [Reproduction and optional checkpoints](resid_sgpo_release/large-sid/industrial/backbone-depth/README.md)
 
-- Core algorithm: [`sgpo_core/README.md`](sgpo_core/README.md).
-- Rec-R1 experiments: [`qgen_sgpo_release/README.md`](qgen_sgpo_release/README.md).
+- **Small-SID REG4Rec RL** · Industrial [results](resid_sgpo_release/reg4rec-style/industrial/references/results.md) / [reproduction](resid_sgpo_release/reg4rec-style/industrial/README.md) · Office [results](resid_sgpo_release/reg4rec-style/office/references/results.md) / [reproduction](resid_sgpo_release/reg4rec-style/office/README.md) · [Industrial ablations](resid_sgpo_release/RESULTS.md#sgpo-component-ablations--reg4rec-style-industrial)
+- **Small-SID TIGER RL** · Industrial [results](resid_sgpo_release/tiger-style/industrial/references/results.md) / [reproduction](resid_sgpo_release/tiger-style/industrial/README.md) · Office [results](resid_sgpo_release/tiger-style/office/references/results.md) / [reproduction](resid_sgpo_release/tiger-style/office/README.md)
+- **Small-SID REG4Rec SFT + RL** · Industrial [results](resid_sgpo_release/sft%2Brl/reg4rec-style/industrial/references/results.md) / [reproduction](resid_sgpo_release/sft%2Brl/reg4rec-style/industrial/README.md) · Office [results](resid_sgpo_release/sft%2Brl/reg4rec-style/office/references/results.md) / [reproduction](resid_sgpo_release/sft%2Brl/reg4rec-style/office/README.md)
+- **Small-SID TIGER SFT + RL** · Industrial [results](resid_sgpo_release/sft%2Brl/tiger-style/industrial/references/results.md) / [reproduction](resid_sgpo_release/sft%2Brl/tiger-style/industrial/README.md) · Office [results](resid_sgpo_release/sft%2Brl/tiger-style/office/references/results.md) / [reproduction](resid_sgpo_release/sft%2Brl/tiger-style/office/README.md)
 
-## Git history
+## Checkpoints and downloads
 
-Use `git clone --depth 1 https://github.com/Gabriel-reina/sgpo.git` for a lightweight checkout. Data and weights are no longer tracked in the current tree; older commits remain available. Download resources with `setup_inputs.py`.
+| Experiment | Available checkpoints | Download |
+|---|---|---|
+| Large-SID REG4Rec · Industrial | 37: one starting model, 21 RL models, 15 ablations. The main branch includes 12 key result checkpoints. | Shallow clone for main-branch weights. [Asset-branch commands](resid_sgpo_release/large-sid/industrial/README.md) for the rest. |
+| Large-SID TIGER · Industrial | 22 models, including one starting model and 21 RL models. | [Asset-branch commands](resid_sgpo_release/large-sid/industrial/README.md) |
+| Small-SID REG4Rec · Industrial | 13: one shared starting model, six RL models, six SFT + RL models. | `python setup_inputs.py --experiment rl-reg4rec-industrial` · `python setup_inputs.py --experiment sft-reg4rec-industrial` |
+| Small-SID REG4Rec · Office | 13: one shared starting model, six RL models, six SFT + RL models. | `python setup_inputs.py --experiment rl-reg4rec-office` · `python setup_inputs.py --experiment sft-reg4rec-office` |
+| Small-SID TIGER · Industrial | 13: one shared starting model, six RL models, six SFT + RL models. | `python setup_inputs.py --experiment rl-tiger-industrial` · `python setup_inputs.py --experiment sft-tiger-industrial` |
+| Small-SID TIGER · Office | 13: one shared starting model, six RL models, six SFT + RL models. | `python setup_inputs.py --experiment rl-tiger-office` · `python setup_inputs.py --experiment sft-tiger-office` |
+| Rec-R1 | Data, run code, and results. Set `QGEN_PRETRAIN` to the starting model. Training writes `checkpoint-599`. | [Rec-R1 setup](qgen_sgpo_release/README.md#reproduction) |
+
+The SID experiments provide **111 checkpoints** in total. Run `python setup_inputs.py --list` to list the existing download targets.
 
 ## Acknowledgements
 
 We gratefully acknowledge the following open-source projects, which this release benefits from:
 
+- [Rec-R1](qgen_sgpo_release/) provided the foundation for the query-generation experiments.
 - [ROLL](https://github.com/alibaba/ROLL): an efficient and user-friendly scaling library for reinforcement learning with large language models.
 - [MiniOneRec](https://github.com/AkaliKong/MiniOneRec): an open-source framework for scaling generative recommendation.
 - [ReSID](https://github.com/FuCongResearchSquad/ReSID): a recommendation-native semantic ID framework for recsys-native encoding and semantic quantization.

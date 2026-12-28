@@ -1,0 +1,167 @@
+[
+  {
+    "name": "seed42-without_exploitation",
+    "seed": 42,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_exploitation"
+  },
+  {
+    "name": "seed42-without_exploration",
+    "seed": 42,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_exploration"
+  },
+  {
+    "name": "seed42-without_stability",
+    "seed": 42,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_stability"
+  },
+  {
+    "name": "seed42-without_annealing",
+    "seed": 42,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_annealing"
+  },
+  {
+    "name": "seed42-without_sequence_ratio",
+    "seed": 42,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_sequence_ratio"
+  },
+  {
+    "name": "seed43-without_exploitation",
+    "seed": 43,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_exploitation"
+  },
+  {
+    "name": "seed43-without_exploration",
+    "seed": 43,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_exploration"
+  },
+  {
+    "name": "seed43-without_stability",
+    "seed": 43,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_stability"
+  },
+  {
+    "name": "seed43-without_annealing",
+    "seed": 43,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_annealing"
+  },
+  {
+    "name": "seed43-without_sequence_ratio",
+    "seed": 43,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_sequence_ratio"
+  },
+  {
+    "name": "seed44-without_exploitation",
+    "seed": 44,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_exploitation"
+  },
+  {
+    "name": "seed44-without_exploration",
+    "seed": 44,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_exploration"
+  },
+  {
+    "name": "seed44-without_stability",
+    "seed": 44,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_stability"
+  },
+  {
+    "name": "seed44-without_annealing",
+    "seed": 44,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_annealing"
+  },
+  {
+    "name": "seed44-without_sequence_ratio",
+    "seed": 44,
+    "method": "sgpo",
+    "coefficient": 1.5,
+    "lr": 2e-05,
+    "kl": 0.01,
+    "interval": 64,
+    "clip": 0.05,
+    "ablation": "without_sequence_ratio"
+  }
+]

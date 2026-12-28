@@ -132,7 +132,9 @@ All three metrics were recomputed from the saved checkpoint-599 rank records, wi
 | MRR | +8.80 | +5.07 | +3.82 | +3.42 | +3.39 | +3.08 | +3.03 | +2.98 | +2.90 |
 | HitRate | +8.80 | +2.98 | +0.68 | -0.02 | +0.30 | -1.23 | -1.34 | -1.59 | -2.59 |
 
-Each row is the mean of the four per-seed relative deltas. Averaged over four seeds, SGPO improves NDCG and MRR over GRPO at all nine cutoffs. HitRate is higher at K=1/2/3/10, marginally lower at K=5, and lower from K=20 onward.
+Each row averages the four per-run relative changes. SGPO improves NDCG and MRR over GRPO at all nine cutoffs. HitRate increases at K = 1, 2, 3, and 10, dips slightly at K = 5, and decreases at K = 20 through 100.
+
+In Rec-R1, RL changes the generated query, which can change both which documents are retrieved and where they rank. NDCG and MRR reward placing relevant documents near the top. HitRate@K gives the same credit to a hit anywhere in the top K. In these runs, better placement near the top was accompanied by slightly fewer queries with a hit at larger cutoffs. The ranking gains and the large-K HitRate decreases can therefore coexist.
 
 The small-K gains and large-K HitRate decreases are consistent with a trade-off between front-of-ranking quality and deeper retrieval coverage for this confidence-guided method.
 

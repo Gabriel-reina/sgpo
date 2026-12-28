@@ -1,0 +1,28 @@
+{
+  "dataset": "Industrial_and_Scientific",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "methods": [
+    "grpo",
+    "gspo",
+    "sgpo",
+    "grpo_s",
+    "gtpo",
+    "aepo",
+    "sapo"
+  ],
+  "learning_rate": 9e-06,
+  "clip": 0.05,
+  "kl_coefficient": 0.003,
+  "sync_interval": 64,
+  "selected_coefficients": {
+    "sgpo": 1.5,
+    "grpo_s": 0.1,
+    "gtpo": 0.25,
+    "aepo": 0.5,
+    "sapo": 1.05
+  }
+}

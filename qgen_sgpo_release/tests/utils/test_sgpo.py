@@ -484,7 +484,7 @@ class TestReleaseContract(unittest.TestCase):
             vllm.LLM = lambda **kwargs: generator
             argv = ['start_eval_qgen.py', '--model_name', str(model), '--data_file', str(data),
                     '--corpus', str(ROOT / 'data/corpus.jsonl'), '--out_dir', str(root / 'out')]
-            with patch.dict(sys.modules, {'vllm': vllm}), patch.dict(os.environ, {'RANK': '0'}), \
+            with patch.dict(sys.modules, {'vllm': vllm}), patch.dict(os.environ, {'RANK': '0'}),\
                     patch.object(sys, 'argv', argv), contextlib.redirect_stdout(io.StringIO()) as output_log:
                 module.main()
                 metrics = json.loads((root / 'out/metrics_checkpoint-599.json').read_text())
